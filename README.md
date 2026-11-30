@@ -20,16 +20,72 @@ all the datasets come from: PADS Parkinson’s Disease Smartwatch Dataset: https
 - Questionnaire: 
 https://physionet.org/content/parkinsons-disease-smartwatch/1.0.0/questionnaire/#files-panel 
 
-Team Members
-Problem Statement
-Data Sources with URL
-Data Description
-Schema 
+## Data Description
+Data Description: The Parkinson’s Disease Smartwatch dataset holds information for 469 participants who might have Parkinson’s disease, other movement disorders, and some with healthy controls. The dataset holds further information for each patient, questionnaires, and movement types.
 
-Repo structure 
+The Patients folder contains JSON files with demographic and health related information for each participant. Some of these characteristics include gender, age, weight, handedness, health conditions, age of diagnosis, and family medical history.
+The Questionnaire folder contains JSON files that include responses from the “Non-motor Symptoms questionnaire.” This questionnaire consists of 30 questions that are associated with sleep, memory, mood, digestion, and a few other health characteristics. All of these responses are presented as true or false (boolean type).
+
+The Movement folder contains JSON files and text files associated with recordings collected using Apple Watch Series 4 devices. The data includes movement recordings from participants performing 11 different activities. These recordings contain accelerometer and gyroscope measurements that were collected from both wrists at a sample rate of 100 Hz.
+
+## Schema 
+Patients
+-age: long(nullable = true)
+-age_at_diagnosis: long (nullable = true)
+-appearance_in_first_grade_kinship: boolean (nullable = true)
+-appearance_in_kinship: boolean (nullable = true)
+-condition: string (nullable = true)
+-disease_comment: string (nullable = true)
+-effect_of_alcohol_on_tremor: string (nullable = true)
+ -gender: string (nullable = true)
+ -handedness: string (nullable = true)
+ -height: long (nullable = true)
+ -id: string (nullable = true)
+ -resource_type: string (nullable = true)
+ -study_id: string (nullable = true)
+ -weight: long (nullable = true)
+
+Questionnaire
+ root
+ |-- id: string (nullable = true)
+ |-- item: array (nullable = true)
+ |    |-- element: map (containsNull = true)
+ |    |    |-- key: string
+ |    |    |-- value: string (valueContainsNull = true)
+ |-- questionnaire_name: string (nullable = true)
+ |-- resource_type: string (nullable = true)
+ |-- study_id: string (nullable = true)
+ |-- subject_id: string (nullable = true)
+
+
+Movement 
+root
+ |-- bits: long (nullable = true)
+ |-- data_type: string (nullable = true)
+ |-- device_id: string (nullable = true)
+ |-- endianness: string (nullable = true)
+ |-- id: string (nullable = true)
+ |-- resource_type: string (nullable = true)
+ |-- sampling_rate: long (nullable = true)
+ |-- session: array (nullable = true)
+ |    |-- element: struct (containsNull = true)
+ |    |    |-- record_name: string (nullable = true)
+ |    |    |-- records: array (nullable = true)
+ |    |    |    |-- element: struct (containsNull = true)
+ |    |    |    |    |-- channels: array (nullable = true)
+ |    |    |    |    |    |-- element: string (containsNull = true)
+ |    |    |    |    |-- device_location: string (nullable = true)
+ |    |    |    |    |-- file_name: string (nullable = true)
+ |    |    |    |    |-- units: array (nullable = true)
+ |    |    |    |    |    |-- element: string (containsNull = true)
+ |    |    |-- rows: long (nullable = true)
+ |-- study_id: string (nullable = true)
+ |-- subject_id: string (nullable = true)
+
+## Repo structure 
 - For each .ipynb - make sure to include to add what each file is about and the sequence to run (Ex. 01_create_weather_crime_rdds.ipynb, 02_join_write_weather_crime_rdds.ipynb)
 - DO NOT PUSH set_gcp_credentials.ipynb (or HTML) or any data files with sensitive information.
 requirements.txt for Python packages and libraries.
 
-codes 
+## codes 
 - We will also check that Databricks has the same code synced and running on the cluster.
