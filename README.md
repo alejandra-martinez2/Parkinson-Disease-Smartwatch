@@ -1,1 +1,14 @@
 # Parkinson-Disease-Smartwatch
+
+## Team Members
+- Alejandra Martinez Acosta
+- Angela Wei
+- Mariela Rodriguez
+- Pratigya Wagle
+
+## Problem Statement
+Parkinson’s disease is a neurological disorder that affects movement. Our group wants to understand movement patterns associated with Parkinson’s disease using the Parkinson’s Disease Smartwatch (PADS) dataset. The dataset contains smartwatch movement recordings, questionnaire responses, and patient information from 469 participants. By combining these three datasets, our group aims to explore how movement patterns differ across different individuals and relates to their patient characteristics. We hope to achieve this by answering the following questions: 
+- Out of the 11 activities, which one showed the greatest difference in movement between patients with Parkinson’s disease, and other groups (other movement disorder, and control)?
+- Do patients who report more symptoms on the questionnaire show greater differences in their movement patterns? 
+- How does symptom duration relate to movement? Does a longer time since diagnosis show up in the signal?
+- Does age or sex change how strongly Parkinson’s shows up in movement?
