@@ -83,9 +83,29 @@ root
  |-- subject_id: string (nullable = true)
 
 ## Repo structure 
-- For each .ipynb - make sure to include to add what each file is about and the sequence to run (Ex. 01_create_weather_crime_rdds.ipynb, 02_join_write_weather_crime_rdds.ipynb)
-- DO NOT PUSH set_gcp_credentials.ipynb (or HTML) or any data files with sensitive information.
-requirements.txt for Python packages and libraries.
+## Repo Structure
+
+- `README.md`: This provides a summary of the project, research
+  questions, data sources, data descriptions, and schemas.
+
+- `requirements.txt`: This lists the required Python libraries: PySpark and NumPy.
+
+- `.gitignore`: This specifies files that should be ignored and not tracked
+  by Git.
+
+- `gcp-read-test.py`: This tests access to the datasets stored
+  in GCS (Google Cloud Storage).
+
+- `q1_movement_difference.ipynb`: This reads and preprocesses the 
+  patient and movement data. It also uses RDD transformations
+  to compare movement patterns across activities and
+  patient conditions.
+
+- `q2_more_symptom.ipynb`: this reads and preprocesses patient,
+  questionnaire, and movement data. It also uses RDD transformations
+  to explore the relationship between reported symptoms,
+  movement asymmetry, and tremors.
+
 
 ## codes 
 - We will also check that Databricks has the same code synced and running on the cluster.
