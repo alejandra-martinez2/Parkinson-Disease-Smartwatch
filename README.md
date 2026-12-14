@@ -29,8 +29,9 @@ The Questionnaire folder contains JSON files that include responses from the “
 The Movement folder contains JSON files and text files associated with recordings collected using Apple Watch Series 4 devices. The data includes movement recordings from participants performing 11 different activities. These recordings contain accelerometer and gyroscope measurements that were collected from both wrists at a sample rate of 100 Hz.
 
 ## Schema 
+
+**Patients**
 ```text
-Patients
 -age: long(nullable = true)
 -age_at_diagnosis: long (nullable = true)
 -appearance_in_first_grade_kinship: boolean (nullable = true)
@@ -46,8 +47,8 @@ Patients
  -study_id: string (nullable = true)
  -weight: long (nullable = true)
 ```
+**Questionnaire**
 ```text
-Questionnaire
  root
  |-- id: string (nullable = true)
  |-- item: array (nullable = true)
@@ -59,9 +60,8 @@ Questionnaire
  |-- study_id: string (nullable = true)
  |-- subject_id: string (nullable = true)
 ```
-
-```text
-Movement 
+**Movement**
+```text 
 root
  |-- bits: long (nullable = true)
  |-- data_type: string (nullable = true)
