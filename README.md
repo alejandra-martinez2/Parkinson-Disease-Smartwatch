@@ -82,8 +82,12 @@ root
  |-- study_id: string (nullable = true)
  |-- subject_id: string (nullable = true)
 
+## How to Run
+1. GCS credentials are read from the Databricks secret scope `gcp_scope` (keys: `project_id`, `client_email`, `private_key_id`, `private_key`). No keys are stored in this repo.
+2. Attach each notebook to the cluster detailed above.
+3. Run notebooks 1 to 8 in order.
+
 ## Repo structure 
-## Repo Structure
 
 - `README.md`: This provides a summary of the project, research
   questions, data sources, data descriptions, and schemas.
@@ -93,19 +97,26 @@ root
 - `.gitignore`: This specifies files that should be ignored and not tracked
   by Git.
 
-- `gcp-read-test.py`: This tests access to the datasets stored
-  in GCS (Google Cloud Storage).
+### Notebooks
 
-- `q1_movement_difference.ipynb`: This reads and preprocesses the 
-  patient and movement data. It also uses RDD transformations
-  to compare movement patterns across activities and
-  patient conditions.
+1. `1_q1_movement_difference.ipynb`: This reads and preprocesses the patient and movement data. It also uses RDD transformations to compare movement patterns across activities and patient conditions.
+2. `2_q2_more_symptom.ipynb`: This reads and preprocesses patient, questionnaire, and movement data. It also uses RDD transformations to explore the relationship between reported symptoms, movement asymmetry, and tremors.
+3. `3_q3_years_since_diagnosis`: This reads and preprocesses the patient and movement data. It also uses RDD transformations to compare movement patterns across activities and patient conditions.
+4. `4_q4_eda_age_gender`: This reads and preprocesses the patient and movement data. It also uses RDD transformations to compare movement patterns across activities and patient conditions.
+5. `5_q1_viz.ipynb`: Compares standardized movement across the 11 activities to find where Parkinson's patients differ most from other movement disorders and controls, and benchmarks groupByKey vs. reduceByKey vs. aggregateByKey.
+6. `6_q2_viz.ipynb`: Bins Parkinson's patients by symptom count and plots their asymmetry and tremor ratio against healthy controls (box plot plus a single-patient overlay), with an aggregation benchmark.
+7. `7_q3_viz.ipynb`: Visualizes how movement changes with years since diagnosis for Parkinson's patients.
+8. `8_q4_viz.ipynb`: Visualizes movement variability by age, gender, condition, and activity.
 
-- `q2_more_symptom.ipynb`: this reads and preprocesses patient,
-  questionnaire, and movement data. It also uses RDD transformations
-  to explore the relationship between reported symptoms,
-  movement asymmetry, and tremors.
-
+## Cluster and Environment
+- Cluster: `Parkinson-Disease-Smartwatch Cluster 3` (dedicated, non-serverless)
+- Access mode: Dedicated (single user), which RDDs / `SparkContext` require
+- Databricks Runtime: 18 LTS (Spark 4.1.0, Scala 2.13)
+- Single node: driver `n2-standard-4` (4 cores, 16 GB), 0 workers, no autoscaling
+- Spark config: defaults
+- Libraries: installed on the cluster from `requirements.txt`
 
 ## codes 
 - We will also check that Databricks has the same code synced and running on the cluster.
+
+- `q3_viz.ipynb`: This looks at whether people who have been diagnosed with Parkinson's disease for longer show different movement patterns.
