@@ -1,4 +1,5 @@
-pyspark
+pyspark 
 numpy
 matplotlib
 scipy
+plotly
