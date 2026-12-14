@@ -29,6 +29,7 @@ The Questionnaire folder contains JSON files that include responses from the “
 The Movement folder contains JSON files and text files associated with recordings collected using Apple Watch Series 4 devices. The data includes movement recordings from participants performing 11 different activities. These recordings contain accelerometer and gyroscope measurements that were collected from both wrists at a sample rate of 100 Hz.
 
 ## Schema 
+```text
 Patients
 -age: long(nullable = true)
 -age_at_diagnosis: long (nullable = true)
@@ -44,7 +45,8 @@ Patients
  -resource_type: string (nullable = true)
  -study_id: string (nullable = true)
  -weight: long (nullable = true)
-
+```
+```text
 Questionnaire
  root
  |-- id: string (nullable = true)
@@ -56,8 +58,9 @@ Questionnaire
  |-- resource_type: string (nullable = true)
  |-- study_id: string (nullable = true)
  |-- subject_id: string (nullable = true)
+```
 
-
+```text
 Movement 
 root
  |-- bits: long (nullable = true)
@@ -81,7 +84,7 @@ root
  |    |    |-- rows: long (nullable = true)
  |-- study_id: string (nullable = true)
  |-- subject_id: string (nullable = true)
-
+```
 ## How to Run
 1. GCS credentials are read from the Databricks secret scope `gcp_scope` (keys: `project_id`, `client_email`, `private_key_id`, `private_key`). No keys are stored in this repo.
 2. Attach each notebook to the cluster detailed above.
